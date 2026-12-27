@@ -6,9 +6,22 @@ pipeline {
     }
 
     stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/biba-alt/jenkins-calculator.git'
+            }
+        }
+
         stage('Install') {
             steps {
                 bat 'npm ci'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                bat 'npm test'
             }
         }
 
